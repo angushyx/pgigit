@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Taiwan, PGI!</title>
+  <style>
+    :root {
+      --orange: #F05033;
+      --ink: #16181D;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow: hidden;
+      background: linear-gradient(-45deg, #0b1020, #1a2350, #2b1a4d, #3a1530, #16181D);
+      background-size: 400% 400%;
+      animation: drift 18s ease infinite;
+    }
+    @keyframes drift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    /* floating glow blobs */
+    .blob {
+      position: fixed; border-radius: 50%; filter: blur(80px); opacity: .55; z-index: 0;
+      animation: float 14s ease-in-out infinite;
+    }
+    .blob.a { width: 420px; height: 420px; background: #F05033; top: -120px; left: -80px; }
+    .blob.b { width: 380px; height: 380px; background: #2BA89C; bottom: -120px; right: -60px; animation-delay: -5s; }
+    .blob.c { width: 300px; height: 300px; background: #F6A623; top: 40%; left: 60%; animation-delay: -9s; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) translateX(0); }
+      50%     { transform: translateY(-40px) translateX(30px); }
+    }
+
+    .card {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 70px 60px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+      max-width: 880px;
+      animation: rise 1s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(40px) scale(.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .flag { font-size: 64px; line-height: 1; margin-bottom: 14px; animation: wave 3s ease-in-out infinite; display: inline-block; }
+    @keyframes wave { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} }
+
+    h1 {
+      font-size: clamp(40px, 8vw, 88px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #fff 0%, #ffd9cf 45%, #F05033 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 30px rgba(240,80,51,0.25);
+    }
+    h1 .pgi { white-space: nowrap; }
+
+    .subtitle {
+      margin-top: 26px;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+    .subtitle b { color: var(--orange); font-weight: 700; }
+
+    .badge {
+      margin-top: 34px;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 18px; border-radius: 999px;
+      background: rgba(240,80,51,0.16);
+      border: 1px solid rgba(240,80,51,0.4);
+      font-size: 13px; letter-spacing: 1px; color: #ffd9cf;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #27C93F; box-shadow: 0 0 12px #27C93F; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  </style>
+</head>
+<body>
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="blob c"></div>
+
+  <main class="card">
+    <div class="flag">🇹🇼</div>
+    <h1>Welcome to Taiwan,<br><span class="pgi">PGI!</span></h1>
+    <p class="subtitle">from the <b>Gama Develop Team</b></p>
+    <div class="badge"><span class="dot"></span> Deployed automatically via Git push</div>
+  </main>
+</body>
+</html>

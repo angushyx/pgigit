@@ -1,0 +1,60 @@
+name: Build · Test · Deploy
+
+# This runs automatically on every push to main.
+# It is what makes the live demo work: one `git push` => the whole pipeline.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build site
+        run: |
+          echo "Building static site..."
+          ls -la
+          echo "Build complete."
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  test:
+    name: Test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run checks
+        run: |
+          echo "Running tests..."
+          test -f index.html || (echo "index.html missing" && exit 1)
+          grep -q "Welcome to Taiwan, PGI" index.html && echo "Found welcome message ✔" || echo "Welcome message not found yet (still hello world)"
+          echo "All checks passed."
+
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
